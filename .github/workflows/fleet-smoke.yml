@@ -1,0 +1,21 @@
+name: Fleet smoke
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  fleet-smoke-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the public example
+        run: |
+          test -s README.md
+          if [ -f example.txt ]; then
+            grep -Fx 'Hello from Fleet' example.txt
+          fi
